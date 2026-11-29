@@ -25,28 +25,6 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-top">
-        <div className="container">
-          <div className="footer-quick-links">
-            <h2 className="footer-title">Useful links</h2>
-            {token ? (
-              <div className="footer-quick-link-row">
-                <Link to="/users/account">Account</Link>
-                <Link to="/users/account?tab=password">Password</Link>
-                <Link to="/users/account?tab=ticket">Ticket</Link>
-                <Link to="/users/account?tab=notification">Notification</Link>
-                <Link to="/users/software">Products</Link>
-                <button type="button" className="footer-logout" onClick={handleLogout}>
-                  Log Out
-                </button>
-              </div>
-            ) : (
-              <div className="footer-quick-link-row">
-                <Link to="/signin">Sign In</Link>
-                <Link to="/signup">Sign Up</Link>
-              </div>
-            )}
-          </div>
-        </div>
         <div className="container footer-grid">
           <div className="footer-col footer-about">
             <h2 className="footer-title">{name}</h2>

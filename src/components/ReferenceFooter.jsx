@@ -19,28 +19,6 @@ export default function ReferenceFooter() {
     <div className="fmt-footer-wrapper">
       <div className="fmt-footer-top">
         <div className="fmt-container">
-          <div className="fmt-mobile-useful-links">
-            <div className="fmt-widget-title">
-              <h2>Useful links</h2>
-            </div>
-            {token ? (
-              <div className="fmt-mobile-link-tabs">
-                <Link to="/users/account">Account</Link>
-                <Link to="/users/account?tab=password">Password</Link>
-                <Link to="/users/account?tab=ticket">Ticket</Link>
-                <Link to="/users/account?tab=notification">Notification</Link>
-                <Link to="/users/software">Products</Link>
-                <button type="button" className="fmt-panel-logout" onClick={handleLogout}>
-                  Log Out
-                </button>
-              </div>
-            ) : (
-              <div className="fmt-mobile-link-tabs">
-                <Link to="/signin">Sign In</Link>
-                <Link to="/signup">Sign Up</Link>
-              </div>
-            )}
-          </div>
           <div className="fmt-footer-row">
             <div className="fmt-footer-widget fmt-footer-ad-widget">
               <div className="fmt-widget-title">
