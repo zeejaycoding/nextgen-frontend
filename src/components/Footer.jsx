@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { DISCORD_INVITE } from '../config'
 import { useMember } from '../context/MemberContext'
 import { useSiteSettings } from '../context/SiteSettingsContext'
@@ -14,18 +14,12 @@ const socials = [
 
 export default function Footer() {
   const { name, tagline } = useSiteSettings()
-  const { token, signOut } = useMember()
-  const navigate = useNavigate()
-
-  const handleLogout = () => {
-    signOut()
-    navigate('/', { replace: true })
-  }
+  const { token } = useMember()
 
   return (
     <footer className="site-footer">
       <div className="footer-top">
-        <div className="container footer-grid">
+        <div className={`container footer-grid${token ? ' footer-grid--no-useful' : ''}`}>
           <div className="footer-col footer-about">
             <h2 className="footer-title">{name}</h2>
             <p>{tagline}</p>
@@ -42,28 +36,15 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="footer-col footer-useful-col">
-            <h2 className="footer-title">Useful links</h2>
-            {token ? (
-              <ul className="footer-links">
-                <li><Link to="/users/account">Account</Link></li>
-                <li><Link to="/users/account?tab=password">Password</Link></li>
-                <li><Link to="/users/account?tab=ticket">My Tickets</Link></li>
-                <li><Link to="/users/account?tab=notification">Notification</Link></li>
-                <li><Link to="/users/software">My Products</Link></li>
-                <li>
-                  <button type="button" className="footer-logout" onClick={handleLogout}>
-                    Log Out
-                  </button>
-                </li>
-              </ul>
-            ) : (
+          {!token && (
+            <div className="footer-col footer-useful-col">
+              <h2 className="footer-title">Useful links</h2>
               <ul className="footer-links">
                 <li><Link to="/signin">Sign In</Link></li>
                 <li><Link to="/signup">Sign Up</Link></li>
               </ul>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </div>
 

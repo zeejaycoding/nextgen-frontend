@@ -186,6 +186,15 @@ export async function createMemberTicket({ subject, message }) {
   })
 }
 
+export async function replyToMemberTicket(id, body) {
+  const { token } = readMemberAuth()
+  return apiFetch(`/member/tickets/${encodeURIComponent(id)}/replies`, {
+    method: 'POST',
+    token,
+    body: JSON.stringify({ body }),
+  })
+}
+
 export async function requestPasswordReset(email) {
   return apiFetch('/auth/forgot-password', {
     method: 'POST',

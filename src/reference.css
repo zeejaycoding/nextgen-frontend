@@ -807,6 +807,55 @@
   white-space: pre-wrap;
 }
 
+.fmt-clone .fmt-ticket-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.fmt-clone .fmt-ticket-reply--member {
+  border-left-color: #7a9aa8;
+  background: #f7fbfc;
+}
+
+.fmt-clone .fmt-ticket-reply-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+}
+
+.fmt-clone .fmt-ticket-reply-meta strong {
+  color: #022a3b;
+}
+
+.fmt-clone .fmt-ticket-reply-form {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(49, 112, 143, 0.25);
+}
+
+.fmt-clone .fmt-ticket-reply-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  resize: vertical;
+}
+
+.fmt-clone .fmt-ticket-reply-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.fmt-clone .fmt-ticket-closed {
+  margin: 12px 0 0;
+  color: #63757d;
+  font-size: 12px;
+  font-style: italic;
+}
+
 .fmt-clone .fmt-footer-nav .fmt-panel-logout {
   padding: 0;
   border: 0;
@@ -1212,6 +1261,12 @@
   width: calc(33.333% - 30px);
   min-width: 0;
   margin-left: 30px;
+}
+
+@media (min-width: 871px) {
+  .fmt-clone .fmt-footer-row--no-useful .fmt-footer-widget {
+    width: calc(50% - 30px);
+  }
 }
 
 .fmt-clone .fmt-widget-title {

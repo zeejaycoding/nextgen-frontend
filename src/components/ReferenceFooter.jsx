@@ -1,25 +1,19 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { DISCORD_INVITE } from '../config'
 import { useMember } from '../context/MemberContext'
 import { useSiteSettings } from '../context/SiteSettingsContext'
 
 export default function ReferenceFooter() {
   const { name, tagline } = useSiteSettings()
-  const { token, signOut } = useMember()
-  const navigate = useNavigate()
+  const { token } = useMember()
   const initial = name ? name.charAt(0) : 'D'
   const rest = name ? name.slice(1) : 'OMIGEN'
-
-  const handleLogout = () => {
-    signOut()
-    navigate('/', { replace: true })
-  }
 
   return (
     <div className="fmt-footer-wrapper">
       <div className="fmt-footer-top">
         <div className="fmt-container">
-          <div className="fmt-footer-row">
+          <div className={`fmt-footer-row${token ? ' fmt-footer-row--no-useful' : ''}`}>
             <div className="fmt-footer-widget fmt-footer-ad-widget">
               <div className="fmt-widget-title">
                 <h2>Advertising</h2>
@@ -42,32 +36,19 @@ export default function ReferenceFooter() {
               </div>
             </div>
 
-            <div className="fmt-footer-widget fmt-footer-useful-widget">
-              <div className="fmt-widget-title">
-                <h2>Useful links</h2>
-              </div>
-              <div className="fmt-widget-content">
-                {token ? (
-                  <ul className="fmt-footer-nav">
-                    <li><Link to="/users/account">Account</Link></li>
-                    <li><Link to="/users/account?tab=password">Password</Link></li>
-                    <li><Link to="/users/account?tab=ticket">My Tickets</Link></li>
-                    <li><Link to="/users/account?tab=notification">Notification</Link></li>
-                    <li><Link to="/users/software">My Products</Link></li>
-                    <li>
-                      <button type="button" className="fmt-panel-logout" onClick={handleLogout}>
-                        Log Out
-                      </button>
-                    </li>
-                  </ul>
-                ) : (
+            {!token && (
+              <div className="fmt-footer-widget fmt-footer-useful-widget">
+                <div className="fmt-widget-title">
+                  <h2>Useful links</h2>
+                </div>
+                <div className="fmt-widget-content">
                   <ul className="fmt-footer-nav">
                     <li><Link to="/signin">Sign In</Link></li>
                     <li><Link to="/signup">Sign Up</Link></li>
                   </ul>
-                )}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>

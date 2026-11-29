@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useMember } from '../context/MemberContext'
-import { createMemberTicket, createSocket, listMemberTickets } from '../lib/api'
+import {
+  createMemberTicket,
+  createSocket,
+  listMemberTickets,
+  replyToMemberTicket,
+} from '../lib/api'
 
 function displayDate(value) {
   if (!value) return '—'
@@ -14,6 +19,32 @@ function displayDate(value) {
 
 function statusClass(status) {
   return String(status || 'Open').toLowerCase().replace(/\s+/g, '-')
+}
+
+function ticketReplies(ticket) {
+  if (Array.isArray(ticket?.replies) && ticket.replies.length) return ticket.replies
+
+  // Fallback for tickets saved before the threaded reply array existed.
+  const replies = []
+  if (ticket?.message) {
+    replies.push({
+      id: 'initial-message',
+      author: 'member',
+      authorName: ticket.name || 'You',
+      body: ticket.message,
+      createdAt: ticket.createdAt || ticket.date,
+    })
+  }
+  if (ticket?.response) {
+    replies.push({
+      id: 'legacy-response',
+      author: 'admin',
+      authorName: 'Admin',
+      body: ticket.response,
+      createdAt: ticket.respondedAt || ticket.updatedAt,
+    })
+  }
+  return replies
 }
 
 // Older server versions wrapped socket payloads in { message: ... }. Accept
@@ -34,6 +65,8 @@ export default function TicketPanel() {
   const [success, setSuccess] = useState('')
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
+  const [replyDrafts, setReplyDrafts] = useState({})
+  const [replyingId, setReplyingId] = useState(null)
 
   const handleError = (err) => {
     if (err?.status === 401) {
@@ -92,7 +125,11 @@ export default function TicketPanel() {
           ? current.map((item) => (String(item.id) === String(ticket.id) ? ticket : item))
           : [ticket, ...current]
       })
-      setSuccess('An admin updated your ticket.')
+      setSuccess(
+        ticket.lastReplyBy === 'member'
+          ? 'Your reply was sent.'
+          : 'An admin updated your ticket.',
+      )
     })
     socket.on('ticket:deleted', (payload) => {
       const ticket = eventData(payload)
@@ -161,6 +198,38 @@ export default function TicketPanel() {
     }
   }
 
+  const setReplyDraft = (id, value) => {
+    setReplyDrafts((current) => ({ ...current, [id]: value }))
+    setError('')
+    setSuccess('')
+  }
+
+  const handleReply = async (event, ticket) => {
+    event.preventDefault()
+    if (replyingId) return
+    const body = String(replyDrafts[ticket.id] || '').trim()
+    if (body.length < 2) {
+      setError('Write a reply before sending it.')
+      return
+    }
+
+    setReplyingId(ticket.id)
+    setError('')
+    setSuccess('')
+    try {
+      const updated = await replyToMemberTicket(ticket.id, body)
+      setTickets((current) => current.map((item) => (
+        String(item.id) === String(ticket.id) ? updated : item
+      )))
+      setReplyDrafts((current) => ({ ...current, [ticket.id]: '' }))
+      setSuccess('Your reply was sent.')
+    } catch (err) {
+      handleError(err)
+    } finally {
+      setReplyingId(null)
+    }
+  }
+
   return (
     <>
       <form className="fmt-form-horizontal fmt-ticket-form" onSubmit={handleSubmit} noValidate>
@@ -213,13 +282,49 @@ export default function TicketPanel() {
                   {ticket.status || 'Open'}
                 </span>
               </div>
-              <p className="fmt-ticket-message">{ticket.message}</p>
-              {ticket.response ? (
-                <div className="fmt-ticket-reply">
-                  <strong>Response from admin</strong>
-                  <p>{ticket.response}</p>
-                </div>
-              ) : null}
+              <div className="fmt-ticket-thread">
+                {ticketReplies(ticket).map((reply, index) => (
+                  <div
+                    className={`fmt-ticket-reply fmt-ticket-reply--${reply.author === 'admin' ? 'admin' : 'member'}`}
+                    key={reply.id || `reply-${index}`}
+                  >
+                    <div className="fmt-ticket-reply-meta">
+                      <strong>{reply.author === 'admin' ? 'Admin' : reply.authorName || 'You'}</strong>
+                      <span>{displayDate(reply.createdAt)}</span>
+                    </div>
+                    <p>{reply.body}</p>
+                  </div>
+                ))}
+              </div>
+              {ticket.status === 'Closed' ? (
+                <p className="fmt-ticket-closed">This ticket is closed. Replies are disabled.</p>
+              ) : (
+                <form
+                  className="fmt-ticket-reply-form"
+                  onSubmit={(event) => handleReply(event, ticket)}
+                  noValidate
+                >
+                  <textarea
+                    rows="3"
+                    aria-label={`Reply to ${ticket.subject}`}
+                    placeholder="Write a reply to the admin…"
+                    value={replyDrafts[ticket.id] || ''}
+                    onChange={(event) => setReplyDraft(ticket.id, event.target.value)}
+                  />
+                  <div className="fmt-ticket-reply-actions">
+                    <button
+                      type="submit"
+                      className="fmt-btn-primary"
+                      disabled={
+                        replyingId === ticket.id
+                        || !String(replyDrafts[ticket.id] || '').trim()
+                      }
+                    >
+                      {replyingId === ticket.id ? 'Sending…' : 'Send reply'}
+                    </button>
+                  </div>
+                </form>
+              )}
             </article>
           ))}
         </div>
