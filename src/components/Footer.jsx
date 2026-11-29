@@ -25,6 +25,28 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-top">
+        <div className="container">
+          <div className="footer-quick-links">
+            <h2 className="footer-title">Useful links</h2>
+            {token ? (
+              <div className="footer-quick-link-row">
+                <Link to="/users/account">Account</Link>
+                <Link to="/users/account?tab=password">Password</Link>
+                <Link to="/users/account?tab=ticket">Ticket</Link>
+                <Link to="/users/account?tab=notification">Notification</Link>
+                <Link to="/users/software">Products</Link>
+                <button type="button" className="footer-logout" onClick={handleLogout}>
+                  Log Out
+                </button>
+              </div>
+            ) : (
+              <div className="footer-quick-link-row">
+                <Link to="/signin">Sign In</Link>
+                <Link to="/signup">Sign Up</Link>
+              </div>
+            )}
+          </div>
+        </div>
         <div className="container footer-grid">
           <div className="footer-col footer-about">
             <h2 className="footer-title">{name}</h2>
@@ -42,13 +64,15 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="footer-col">
+          <div className="footer-col footer-useful-col">
             <h2 className="footer-title">Useful links</h2>
             {token ? (
               <ul className="footer-links">
                 <li><Link to="/users/account">Account</Link></li>
+                <li><Link to="/users/account?tab=password">Password</Link></li>
+                <li><Link to="/users/account?tab=ticket">My Tickets</Link></li>
+                <li><Link to="/users/account?tab=notification">Notification</Link></li>
                 <li><Link to="/users/software">My Products</Link></li>
-                <li><Link to="/tickets">My Tickets</Link></li>
                 <li>
                   <button type="button" className="footer-logout" onClick={handleLogout}>
                     Log Out

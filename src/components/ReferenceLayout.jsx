@@ -78,6 +78,10 @@ export default function ReferenceLayout({ children }) {
                     <li className="dropdown-title" role="presentation">User Panel</li>
                     <li className="divider" role="presentation" />
                     <li><Link to="/users/account" onClick={closeMenu}>Account</Link></li>
+                    <li><Link to="/users/account?tab=password" onClick={closeMenu}>Password</Link></li>
+                    <li><Link to="/users/account?tab=ticket" onClick={closeMenu}>Ticket</Link></li>
+                    <li><Link to="/users/account?tab=notification" onClick={closeMenu}>Notification</Link></li>
+                    <li className="divider" role="presentation" />
                     <li>
                       <button type="button" className="fmt-panel-logout" onClick={handleLogout}>
                         Log Out

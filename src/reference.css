@@ -1262,6 +1262,42 @@
   text-decoration: none;
 }
 
+/* Mobile-only useful links tab strip */
+.fmt-clone .fmt-mobile-useful-links {
+  display: none;
+  margin-bottom: 18px;
+}
+
+.fmt-clone .fmt-mobile-link-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fmt-clone .fmt-mobile-link-tabs a,
+.fmt-clone .fmt-mobile-link-tabs .fmt-panel-logout {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.fmt-clone .fmt-mobile-link-tabs a:hover,
+.fmt-clone .fmt-mobile-link-tabs .fmt-panel-logout:hover {
+  border-color: var(--fmt-cyan);
+  background: rgba(0, 173, 239, 0.16);
+  color: var(--fmt-cyan);
+  text-decoration: none;
+}
+
 .fmt-clone .fmt-ad {
   width: 200px;
   max-width: 100%;
@@ -1330,6 +1366,18 @@
 
 @media (max-width: 870px) {
   .fmt-clone .fmt-container { width: auto; margin: 0 10px; }
+  .fmt-clone .fmt-topbar-inner { height: 38px; }
+  .fmt-clone .fmt-topbar .user .dropdown-toggle { padding: 9px 0; font-size: 13px; }
+  .fmt-clone .fmt-topbar .user .dropdown-menu {
+    top: 32px;
+    min-width: 210px;
+    max-width: calc(100vw - 20px);
+  }
+  .fmt-clone .fmt-topbar .user .dropdown-menu li a,
+  .fmt-clone .fmt-topbar .user .dropdown-menu li .fmt-panel-logout {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
   .fmt-clone .fmt-header-inner {
     display: flex;
     align-items: center;
@@ -1432,10 +1480,12 @@
   .fmt-clone .fmt-rank { margin: -6px 0 0 -6px; }
   .fmt-clone .fmt-rank .fmt-uniF2E6 { width: 26px; height: 26px; font-size: 26px !important; }
   .fmt-clone .fmt-footer-top { padding: 14px 0 18px; }
+  .fmt-clone .fmt-mobile-useful-links { display: block; }
+  .fmt-clone .fmt-footer-useful-widget { display: none; }
   .fmt-clone .fmt-footer-row { margin-left: -10px; }
   .fmt-clone .fmt-footer-widget {
     float: left;
-    width: calc(33.333% - 10px);
+    width: calc(50% - 10px);
     margin: 0 0 0 10px;
   }
   .fmt-clone .fmt-widget-title { margin-bottom: 12px; }
@@ -1478,7 +1528,7 @@
   .fmt-clone .fmt-shot-row { gap: 8px; }
   .fmt-clone .fmt-footer-row { margin-left: -6px; }
   .fmt-clone .fmt-footer-widget {
-    width: calc(33.333% - 6px);
+    width: calc(50% - 6px);
     margin-left: 6px;
   }
   .fmt-clone .fmt-widget-title h2 { font-size: 11px; }
