@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import CredentialsModal from '../components/CredentialsModal'
 import { useMember } from '../context/MemberContext'
-import { listMemberApplications } from '../lib/api'
+import { getProductCredentials, listMemberApplications } from '../lib/api'
 
 function displayDate(value) {
   if (!value) return '—'
@@ -17,10 +18,12 @@ function displayDate(value) {
 
 export default function MyApplications() {
   const navigate = useNavigate()
-  const { token } = useMember()
+  const { token, user } = useMember()
   const [applications, setApplications] = useState([])
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const [credentialsData, setCredentialsData] = useState(null)
+  const [credentialsOpen, setCredentialsOpen] = useState(false)
 
   useEffect(() => {
     if (!token) navigate('/signin', { replace: true })
@@ -45,6 +48,17 @@ export default function MyApplications() {
       active = false
     }
   }, [token])
+
+  const viewCredentials = async (item) => {
+    setError('')
+    try {
+      const key = item.productId || item.product
+      setCredentialsData(await getProductCredentials(key))
+      setCredentialsOpen(true)
+    } catch (err) {
+      setError(err.message || 'Unable to load credentials for this product.')
+    }
+  }
 
   return (
     <>
@@ -74,6 +88,7 @@ export default function MyApplications() {
                 <th>Purchased</th>
                 <th>Amount</th>
                 <th>Status</th>
+                <th>Credentials</th>
               </tr>
             </thead>
             <tbody>
@@ -83,6 +98,11 @@ export default function MyApplications() {
                   <td>{displayDate(item.date || item.createdAt)}</td>
                   <td>{Number(item.amount) === 0 ? 'FREE' : `$${Number(item.amount || 0).toFixed(2)}`}</td>
                   <td>{item.status || 'Completed'}</td>
+                  <td>
+                    <button type="button" className="fmt-text-link" onClick={() => viewCredentials(item)}>
+                      View credentials
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -91,6 +111,16 @@ export default function MyApplications() {
           <p className="fmt-empty">You have not purchased any products yet.</p>
         )}
       </div>
+
+      {credentialsOpen && (
+        <CredentialsModal
+          data={{
+            ...credentialsData,
+            recipient: credentialsData?.recipient || user?.email || '',
+          }}
+          onClose={() => setCredentialsOpen(false)}
+        />
+      )}
     </>
   )
 }

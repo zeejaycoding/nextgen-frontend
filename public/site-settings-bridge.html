@@ -3,11 +3,14 @@
   <head><meta charset="utf-8" /><title>Site settings sync</title></head>
   <body>
     <script>
+      var LOGO_URL = '/images/main%20logo.jpeg?v=20261130'
       window.addEventListener('message', function (event) {
         var data = event.data
         if (!data || data.type !== 'DOMIGEN_APPLY_SETTINGS' || !data.settings) return
+        var settings = data.settings
+        settings.logo = LOGO_URL
         try {
-          localStorage.setItem('domigen-site-settings', JSON.stringify(data.settings))
+          localStorage.setItem('domigen-site-settings', JSON.stringify(settings))
         } catch (error) {
           /* storage unavailable */
         }

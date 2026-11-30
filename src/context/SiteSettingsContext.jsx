@@ -10,12 +10,12 @@ const SETTINGS = 'DOMIGEN_SETTINGS'
 const SiteSettingsContext = createContext(null)
 
 function normalize(value = {}) {
-  let logo = typeof value.logo === 'string' ? value.logo : DEFAULT_SETTINGS.logo
-  if (logo === '/images/domigen-logo.png' || logo === '/images/domigen-logo.svg') logo = DEFAULT_SETTINGS.logo
   return {
     name: String(value.name ?? DEFAULT_SETTINGS.name).slice(0, 60),
     tagline: String(value.tagline ?? DEFAULT_SETTINGS.tagline).slice(0, 80),
-    logo,
+    // Always force the new logo so stale localStorage/bridge values cannot
+    // bring back the old cached image.
+    logo: DEFAULT_SETTINGS.logo,
   }
 }
 

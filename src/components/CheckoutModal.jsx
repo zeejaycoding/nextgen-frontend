@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
 import { isFreeProduct, priceLabel } from '../data/products'
+import { useMember } from '../context/MemberContext'
 import {
   createCheckoutSession,
   createFreeOrder,
   getPaymentConfig,
+  getProductCredentials,
 } from '../lib/api'
+import CredentialsModal from './CredentialsModal'
 import ProductImage from './ProductImage'
 
 function CardIcon() {
@@ -158,11 +161,14 @@ function Checkout({ product, onBack, onDone }) {
 }
 
 export default function CheckoutModal({ product, onClose }) {
+  const { user } = useMember()
   const [step, setStep] = useState('checkout')
+  const [credentialsData, setCredentialsData] = useState(null)
+  const [credentialsOpen, setCredentialsOpen] = useState(false)
 
   useEffect(() => {
     const handleKey = (event) => {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape' && !credentialsOpen) onClose()
     }
     document.addEventListener('keydown', handleKey)
     document.body.classList.add('modal-open')
@@ -171,7 +177,35 @@ export default function CheckoutModal({ product, onClose }) {
       document.removeEventListener('keydown', handleKey)
       document.body.classList.remove('modal-open')
     }
-  }, [onClose])
+  }, [onClose, credentialsOpen])
+
+  const finishFreeOrder = async () => {
+    setStep('success')
+    try {
+      setCredentialsData(await getProductCredentials(product.id))
+    } catch {
+      setCredentialsData({ credentials: {}, loadFailed: true })
+    }
+    setCredentialsOpen(true)
+  }
+
+  const closeCredentials = () => {
+    setCredentialsOpen(false)
+    onClose()
+  }
+
+  // Show only the credentials popup once the free product is claimed.
+  if (credentialsOpen) {
+    return (
+      <CredentialsModal
+        data={{
+          ...credentialsData,
+          recipient: credentialsData?.recipient || user?.email || '',
+        }}
+        onClose={closeCredentials}
+      />
+    )
+  }
 
   return (
     <div className="modal-backdrop" onMouseDown={onClose}>
@@ -185,7 +219,7 @@ export default function CheckoutModal({ product, onClose }) {
         <button type="button" className="modal-close" onClick={onClose} aria-label="Close">×</button>
 
         {step === 'checkout' && (
-          <Checkout product={product} onBack={onClose} onDone={() => setStep('success')} />
+          <Checkout product={product} onBack={onClose} onDone={finishFreeOrder} />
         )}
 
         {step === 'success' && (

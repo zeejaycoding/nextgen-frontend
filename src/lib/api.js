@@ -235,3 +235,9 @@ export async function getCheckoutSession(sessionId) {
   const { token } = readMemberAuth()
   return apiFetch(`/checkout/session/${encodeURIComponent(sessionId)}`, { token })
 }
+
+/** Only returns credentials after the backend confirms a purchase. */
+export async function getProductCredentials(productId) {
+  const { token } = readMemberAuth()
+  return apiFetch(`/member/products/${encodeURIComponent(productId)}/credentials`, { token })
+}

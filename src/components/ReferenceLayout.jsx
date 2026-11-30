@@ -76,7 +76,6 @@ export default function ReferenceLayout({ children }) {
                   <ul className="dropdown-menu" role="menu" aria-label="User Panel">
                     <li className="divider" role="presentation" />
                     <li className="dropdown-title" role="presentation">User Panel</li>
-                    <li className="divider" role="presentation" />
                     <li><Link to="/users/account" onClick={closeMenu}>Account</Link></li>
                     <li><Link to="/users/account?tab=password" onClick={closeMenu}>Password</Link></li>
                     <li><Link to="/users/account?tab=ticket" onClick={closeMenu}>Ticket</Link></li>
