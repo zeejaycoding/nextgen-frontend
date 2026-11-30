@@ -10,6 +10,7 @@ import SignUp from './pages/SignUp'
 import VerifyEmail from './pages/VerifyEmail'
 import Account from './pages/Account'
 import MyApplications from './pages/MyApplications'
+import PanelProducts from './pages/PanelProducts'
 import MyTickets from './pages/MyTickets'
 import ForgotPassword from './pages/ForgotPassword'
 import ResetPassword from './pages/ResetPassword'
@@ -58,6 +59,7 @@ export default function App() {
           <Route path="/reset-password/:token" element={<ResetPassword />} />
           <Route path="/users/account" element={<Account />} />
           <Route path="/users/software" element={<MyApplications />} />
+          <Route path="/users/products" element={<PanelProducts />} />
           <Route path="/tickets" element={<MyTickets />} />
           <Route path="/profile" element={<Navigate to="/users/account" replace />} />
           <Route path="/checkout/success" element={<CheckoutSuccess />} />

@@ -4,6 +4,7 @@ const NAV_ITEMS = [
   { id: 'account', label: 'Account', to: '/users/account' },
   { id: 'password', label: 'Password', to: '/users/account?tab=password' },
   { id: 'ticket', label: 'Ticket', to: '/users/account?tab=ticket' },
+  { id: 'products', label: 'My Products', to: '/users/products' },
   { id: 'notification', label: 'Notifications', to: '/users/account?tab=notification' },
 ]
 

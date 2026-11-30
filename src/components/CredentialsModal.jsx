@@ -13,7 +13,7 @@ function CopyIcon({ copied }) {
   )
 }
 
-function CredentialField({ label, value }) {
+export function CredentialField({ label, value }) {
   const [copied, setCopied] = useState(false)
   const timer = useRef(null)
 

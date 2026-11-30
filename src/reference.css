@@ -566,6 +566,62 @@
   font-size: 12px;
 }
 
+/* My Products page inside the user panel */
+
+.fmt-clone .panel-products {
+  display: grid;
+  gap: 18px;
+}
+
+.fmt-clone .panel-product {
+  padding: 20px 22px;
+  border: 1px solid #e6e6e6;
+  background: #fff;
+}
+
+.fmt-clone .panel-product-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid #ececec;
+}
+
+.fmt-clone .panel-product-head h3 {
+  margin: 0;
+  color: #022a3b;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.fmt-clone .panel-product-meta {
+  margin: 0;
+  color: #707070;
+  font-size: 12px;
+}
+
+.fmt-clone .panel-product-creds {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.fmt-clone .panel-product-creds-block h4 {
+  margin: 0 0 7px;
+  color: #022a3b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .fmt-clone .panel-product-creds {
+    grid-template-columns: 1fr;
+  }
+}
+
 .fmt-clone .fmt-notification-empty {
   padding: 10px 15px;
   border: 1px solid #bce6f1;
